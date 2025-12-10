@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imágenes Responsive </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header fade-in">
+        <h1>Imágenes Responsive</h1>
+        <p>Redimensiona el navegador o usa F12 para ver cómo cambian las imágenes.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- 1 -->
+        <section class="card reveal">
+            <h2>1. Srcset y Sizes (Misma imagen, distintos tamaños)</h2>
+            <p>El navegador elige automáticamente la mejor resolución según el dispositivo.</p>
+            
+            <img 
+                src="https://placehold.co/400x300?text=Fallback+Img" 
+                srcset="
+                    https://placehold.co/400x300?text=Small+400w 400w,
+                    https://placehold.co/800x600?text=Medium+800w 800w,
+                    https://placehold.co/1200x900?text=Large+1200w 1200w
+                "
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                alt="Ejemplo de srcset"
+                loading="lazy"
+                class="responsive-img shadow"
+            >
+        </section>
+
+        <hr>
+
+        <!-- 2 -->
+        <section class="card reveal">
+            <h2>2. Elemento Picture (Art Direction)</h2>
+            <p>Diferentes imágenes según el tipo de pantalla. Ideal para diseño editorial.</p>
+            
+            <picture>
+                <source 
+                    media="(min-width: 1024px)" 
+                    srcset="https://placehold.co/1200x400/2ecc71/white?text=Desktop+Wide"
+                >
+                <source 
+                    media="(min-width: 768px)" 
+                    srcset="https://placehold.co/800x500/3498db/white?text=Tablet"
+                >
+                <img 
+                    src="https://placehold.co/400x400/e74c3c/white?text=Mobile" 
+                    alt="Ejemplo de art direction"
+                    loading="lazy"
+                    class="responsive-img shadow"
+                >
+            </picture>
+        </section>
+
+        <hr>
+
+        <!-- 3 -->
+        <section class="card reveal">
+            <h2>3. Background Image Responsive con CSS</h2>
+            <p>El fondo cambia según breakpoints definidos en CSS.</p>
+            <div class="hero-background zoom-in">
+                <h3>Contenido sobre el fondo</h3>
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- EXTRA 4 -->
+        <section class="card reveal">
+            <h2>4. Imágenes con Aspect-Ratio</h2>
+            <p>Mantiene proporciones perfectas automáticamente.</p>
+
+            <div class="ratio-demo shadow">
+                <img src="https://placehold.co/800x450?text=16:9" alt="ratio" loading="lazy">
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- EXTRA 5 -->
+        <section class="card reveal">
+            <h2>5. Lazy Loading + Blur-Up Effect</h2>
+            <p>La imagen inicia borrosa y se aclara cuando carga.</p>
+
+            <img 
+                src="https://placehold.co/20x20?text=..." 
+                data-full="https://placehold.co/1200x800?text=HD+Photo" 
+                class="lazy-blur shadow"
+                alt="lazy loading blur"
+            >
+        </section>
+
+    </main>
+
+    <footer class="footer fade-in">
+        <p>Fin de las imagenes resposive</p>
+    </footer>
+
+    <script>
+        // Animación scroll reveal
+        const revealElements = document.querySelectorAll(".reveal");
+        const lazyBlur = document.querySelector(".lazy-blur");
+
+        function revealOnScroll() {
+            revealElements.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    el.classList.add("visible");
+                }
+            });
+        }
+        window.addEventListener("scroll", revealOnScroll);
+        revealOnScroll();
+
+        // Blur-up loading
+        lazyBlur.onload = () => {
+            lazyBlur.style.filter = "blur(0px)";
+            lazyBlur.style.transform = "scale(1)";
+        };
+        setTimeout(() => {
+            lazyBlur.src = lazyBlur.dataset.full;
+        }, 400);
+    </script>
+
+</body>
+</html>

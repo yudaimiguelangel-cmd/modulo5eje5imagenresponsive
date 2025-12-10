@@ -1,0 +1,161 @@
+/* -------------------------
+   ESTILO GENERAL
+------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0d1117;
+    color: #e0e0e0;
+    font-family: "Segoe UI", sans-serif;
+    line-height: 1.7;
+}
+
+/* Containers */
+.container {
+    width: min(900px, 90%);
+    margin: auto;
+    padding: 2rem 0;
+}
+
+header, footer {
+    text-align: center;
+    padding: 1.5rem 0;
+}
+
+h1, h2, h3 {
+    color: #58a6ff;
+}
+
+/* -------------------------
+   TARJETAS Y SECCIONES
+------------------------- */
+.card {
+    background: #161b22;
+    padding: 1.6rem;
+    border-radius: 14px;
+    border: 1px solid #30363d;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 20px rgba(0,0,0,0.25);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    background: #1c222b;
+}
+
+.shadow {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+
+/* -------------------------
+   IMÁGENES
+------------------------- */
+.responsive-img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform .3s ease;
+}
+.responsive-img:hover {
+    transform: scale(1.02);
+}
+
+/* Background responsive */
+.hero-background {
+    height: 250px;
+    border-radius: 12px;
+    color: white;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: 0 3px 8px black;
+    background-size: cover;
+    background-position: center;
+    transition: 0.6s;
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .hero-background {
+        background-image: url("https://placehold.co/1200x500/8e44ad/ffffff?text=Fondo+Desktop");
+    }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .hero-background {
+        background-image: url("https://placehold.co/900x600/1abc9c/ffffff?text=Fondo+Tablet");
+    }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+    .hero-background {
+        background-image: url("https://placehold.co/500x700/e67e22/ffffff?text=Fondo+Mobile");
+    }
+}
+
+/* Aspect Ratio */
+.ratio-demo {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.ratio-demo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Lazy Blur-Up */
+.lazy-blur {
+    width: 100%;
+    border-radius: 10px;
+    filter: blur(10px);
+    transform: scale(1.05);
+    transition: filter 1s ease, transform 1s ease;
+}
+
+/* -------------------------
+   ANIMACIONES
+------------------------- */
+.fade-in {
+    animation: fadeIn 1.2s ease both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.zoom-in {
+    animation: zoomIn 1.2s ease both;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+/* Footer */
+footer p {
+    color: #8b949e;
+    font-size: 0.9rem;
+}
